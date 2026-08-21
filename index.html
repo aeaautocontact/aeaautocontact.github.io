@@ -2,144 +2,520 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hero Labs Mobile & Developer Support</title>
-  <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HeroLabs Mobile & Developer Support</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- AOS Animation Library -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
   <style>
-    /* Reset & Base */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: #333; background: #f9f9f9; }
-    a { color: #007bff; text-decoration: none; }
-    img { max-width: 100%; height: auto; display: block; }
+    /* Global Reset & Design Tokens */
+    :root {
+      --bg-dark: #0b0f17;
+      --bg-card: rgba(23, 31, 47, 0.7);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.4);
+      --accent: #8b5cf6;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --glass-bg: rgba(11, 15, 23, 0.8);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    /* Layout */
-    header, footer { background: #212529; color: #fff; }
-    header { padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; }
-    header .logo { display: flex; align-items: center; }
-    header .logo img { height: 40px; margin-right: 0.5rem; }
-    nav a { margin-left: 1rem; font-weight: 700; }
-    .container { max-width: 1000px; margin: auto; padding: 2rem 1rem; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
 
-    /* Hero */
-    .hero { background: #007bff; color: #fff; text-align: center; padding: 4rem 1rem; }
-    .hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    .hero p { font-size: 1.1rem; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
 
-    /* Sections */
-    section { margin-top: 3rem; }
-    .services, .support { display: flex; flex-wrap: wrap; gap: 2rem; }
-    .card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex: 1; min-width: 250px; padding: 2rem; }
-    .card h3 { margin-bottom: 1rem; }
-    .card p { color: #555; }
+    /* Ambient Background Glows */
+    .bg-glow-1 {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
 
-    /* Contact Form */
-    .contact form { display: grid; gap: 1rem; margin-top: 1rem; }
-    .contact input, .contact textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; }
-    .contact button { background: #28a745; color: #fff; border: none; padding: 0.8rem; font-size: 1rem; border-radius: 4px; cursor: pointer; }
-    .contact button:hover { background: #218838; }
+    .bg-glow-2 {
+      position: absolute;
+      top: 40%;
+      right: -200px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.25) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Typography */
+    h1, h2, h3 { color: #fff; font-weight: 700; }
+    h2 {
+      font-size: 2.25rem;
+      text-align: center;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-desc {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      font-size: 1.05rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-card);
+      padding: 1rem 2rem;
+      transition: var(--transition);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 38px;
+      border-radius: 8px;
+    }
+
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 10rem 1.5rem 6rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--primary);
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.6);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border-card);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* Container Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 2.25rem 1.75rem;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(59, 130, 246, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Contact Section */
+    .contact-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact form {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 1rem;
+      background: rgba(11, 15, 23, 0.6);
+      border: 1px solid var(--border-card);
+      border-radius: 8px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .contact input:focus, .contact textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-card);
+      color: var(--text-muted);
+    }
+
+    .contact-info a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
 
     /* Footer */
-    footer { text-align: center; padding: 1.5rem 1rem; font-size: 0.9rem; }
+    footer {
+      border-top: 1px solid var(--border-card);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: rgba(11, 15, 23, 0.95);
+    }
 
-    /* Responsive */
+    /* Responsive Design */
     @media (max-width: 768px) {
-      header { flex-direction: column; text-align: center; }
-      nav { margin-top: 0.5rem; }
+      nav { display: none; } /* Mobile Menu implementation can be added */
+      .hero h1 { font-size: 2.25rem; }
+      .hero p { font-size: 1rem; }
+      .hero-buttons { flex-direction: column; }
+      .container { padding: 3rem 1rem; }
+      .contact-wrapper { padding: 2rem 1.25rem; }
     }
   </style>
 </head>
 <body>
 
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
   <!-- Header -->
   <header>
-    <div class="logo">
-      <img src="https://raw.githubusercontent.com/theateam2023/files/refs/heads/develop/IMG_4827.PNG" alt="Hero Labs Mobile Logo">
-      <span><strong>HeroLabs Mobile</strong></span>
+    <div class="header-container">
+      <a href="#" class="logo">
+        <img src="https://raw.githubusercontent.com/theateam2023/files/refs/heads/develop/IMG_4827.PNG" alt="HeroLabs Logo">
+        <span>HeroLabs</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#support">Support</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    <nav>
-      <a href="#about">About Us</a>
-      <a href="#services">Services</a>
-      <a href="#support">Developer Support</a>
-      <a href="#contact">Contact</a>
-    </nav>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
-    <div class="container">
-      <h1>Pioneering Top-Tier Mobile Solutions</h1>
-      <p>HeroLabs Mobile is your expert partner in crafting high-quality mobile apps. Our portfolio includes several top-ranked apps on the App Store.</p>
+    <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+      <div class="badge">
+        <i class="fa-solid fa-award"></i> Top Charted App Developers
+      </div>
+      <h1>Pioneering Next-Gen Mobile Solutions</h1>
+      <p>HeroLabs Mobile crafts high-performance, beautiful mobile experiences. With multiple apps ranking at the top of the App Store, we turn complex ideas into digital realities.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Get in Touch</a>
+        <a href="#services" class="btn btn-secondary">Explore Services</a>
+      </div>
     </div>
   </section>
 
-  <!-- About Us -->
+  <!-- About Us Section -->
   <section id="about" class="container">
-    <h2>About Us</h2>
-    <p>HeroLabs Mobile is a leading technology company specializing in mobile application development. With over 10 years of experience and a dedicated team of experts, we deliver best-in-class solutions that delight users and drive business growth. Several of our apps have reached the top charts on the Apple App Store.</p>
+    <div data-aos="fade-up">
+      <h2>About HeroLabs</h2>
+      <p class="section-desc">Decade-long experience in mobile architecture and user engagement.</p>
+    </div>
+    
+    <div class="card" data-aos="fade-up" data-aos-delay="100" style="max-width: 900px; margin: 0 auto; text-align: center;">
+      <p style="font-size: 1.1rem; line-height: 1.8;">
+        With over 10 years of experience, HeroLabs Mobile is a premier technology studio specializing in mobile application development. Our team of expert engineers and designers deliver best-in-class solutions that engage users and drive exponential business growth.
+      </p>
+    </div>
   </section>
 
-  <!-- Services -->
+  <!-- Services Section -->
   <section id="services" class="container">
-    <h2>Our Services</h2>
-    <div class="services">
-      <div class="card">
-        <h3>iOS App Development</h3>
-        <p>Custom native iOS applications built with Swift and SwiftUI, optimized for performance and user engagement.</p>
+    <div data-aos="fade-up">
+      <h2>Our Services</h2>
+      <p class="section-desc">End-to-end engineering tailored for world-class platforms.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-icon"><i class="fa-brands fa-apple"></i></div>
+        <h3>iOS Development</h3>
+        <p>Custom native iOS applications engineered with Swift & SwiftUI, optimized for seamless interaction and performance.</p>
       </div>
-      <div class="card">
-        <h3>Android App Development</h3>
-        <p>Premium native Android apps using Kotlin and Jetpack, delivering seamless experiences across devices.</p>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-icon"><i class="fa-brands fa-android"></i></div>
+        <h3>Android Development</h3>
+        <p>Premium native Android apps built with Kotlin and Jetpack Compose, ensuring speed across all screen sizes.</p>
       </div>
-      <div class="card">
+
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
         <h3>UX/UI Design</h3>
-        <p>Intuitive and beautiful interface designs, backed by user research and industry best practices.</p>
+        <p>Intuitive, visually stunning interfaces crafted through user research, prototyping, and modern design principles.</p>
       </div>
     </div>
   </section>
 
-  <!-- Developer Support -->
+  <!-- Developer Support Section -->
   <section id="support" class="container">
-    <h2>Developer Support</h2>
-    <p>Whatever issues you’re facing, our dedicated support team is here to resolve them. Contact us for prompt assistance:</p>
-    <div class="support">
-      <div class="card">
+    <div data-aos="fade-up">
+      <h2>Developer Support</h2>
+      <p class="section-desc">Dedicated technical assistance for resolving critical framework and app issues.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <div class="card-icon"><i class="fa-solid fa-bug"></i></div>
         <h3>Issue Resolution</h3>
-        <p>We diagnose and fix any technical problems or bugs in your mobile applications.</p>
+        <p>In-depth diagnosis and rapid resolution of complex technical bugs or crash logs in your mobile apps.</p>
       </div>
-      <div class="card">
+
+      <div class="card" data-aos="fade-up" data-aos-delay="200">
+        <div class="card-icon"><i class="fa-solid fa-gauge-high"></i></div>
         <h3>Performance Optimization</h3>
-        <p>Help improving app speed, stability, and overall user experience.</p>
+        <p>Enhance frame rates, memory usage, and loading times for maximum retention and user experience.</p>
       </div>
-      <div class="card">
+
+      <div class="card" data-aos="fade-up" data-aos-delay="300">
+        <div class="card-icon"><i class="fa-solid fa-puzzle-piece"></i></div>
         <h3>Feature Support</h3>
-        <p>Guidance on implementing and troubleshooting new features effectively.</p>
+        <p>Expert guidance on integrating modern APIs, third-party SDKs, and platform-specific capabilities.</p>
       </div>
-      <div class="card">
-        <h3>Custom Solutions</h3>
-        <p>Tailored assistance for integrations, APIs, and platform-specific challenges.</p>
+
+      <div class="card" data-aos="fade-up" data-aos-delay="400">
+        <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>Custom Architecture</h3>
+        <p>Tailored solutions and architecture consulting for large-scale enterprise mobile applications.</p>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
-  <section id="contact" class="container contact">
-    <h2>Contact Us</h2>
-    <p>If you’re facing any issues or need assistance, please reach out to us for prompt support:</p>
-    <form action="mailto:tvtechhelper@gmail.com" method="post" enctype="text/plain">
-      <input type="text" name="name" placeholder="Full Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" rows="5" placeholder="Describe the issue you're encountering" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
-    <p style="margin-top:1rem; color:#555;">
-      Or email us directly at <a href="mailto:tvtechhelper@gmail.com">tvtechhelper@gmail.com</a>
-    </p>
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <div data-aos="fade-up">
+      <h2>Contact Us</h2>
+      <p class="section-desc">Have a project in mind or need developer support? Drop us a message.</p>
+    </div>
+
+    <div class="contact-wrapper" data-aos="zoom-in-up">
+      <form class="contact" action="mailto:aeaautocontact@gmail.com" method="post" enctype="text/plain">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="name@company.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Describe your project or support inquiry..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="justify-content: center;">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+      </form>
+
+      <div class="contact-info">
+        <p>Or email us directly at: <a href="mailto:aeaautocontact@gmail.com">aeaautocontact@gmail.com</a></p>
+      </div>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    &copy; 2025 HeroLabs Mobile. All rights reserved.
+    <p>&copy; 2026 HeroLabs Mobile. All rights reserved.</p>
   </footer>
 
+  <!-- AOS Animation Script Init -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-out-cubic'
+    });
+  </script>
 </body>
 </html>
